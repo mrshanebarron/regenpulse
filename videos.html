@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" x-data="themeManager()" :class="theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos | RegenPulse Medical</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .gsap-reveal { visibility: hidden; }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen transition-colors duration-300"
+  :class="theme === 'exec' ? 'bg-exec-bg text-exec-text' : 'bg-clinical-bg text-clinical-text'">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-colors duration-300"
+    :class="theme === 'exec' ? 'bg-exec-bg/90 border-exec-border' : 'bg-clinical-bg/90 border-clinical-border'"
+    x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <span class="font-display text-xl font-bold tracking-tight">RegenPulse</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Home</a>
+          <a href="treatments.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Treatments</a>
+          <a href="about.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">About</a>
+          <a href="videos.html" class="text-sm font-medium" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'">Videos</a>
+          <a href="contact.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button @click="toggleTheme()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-300"
+            :class="theme === 'exec' ? 'border-exec-border text-exec-muted hover:text-exec-text hover:border-primary' : 'border-clinical-border text-clinical-muted hover:text-clinical-text hover:border-primary'">
+            <svg x-show="theme === 'exec'" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+            <svg x-show="theme === 'clinical'" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <span x-text="theme === 'exec' ? 'Executive' : 'Clinical'"></span>
+          </button>
+          <a href="contact.html" class="hidden sm:inline-flex items-center px-5 py-2.5 bg-primary hover:bg-primary-light text-white text-sm font-semibold rounded-lg transition-colors">Book Now</a>
+          <button @click="mobileOpen = !mobileOpen" class="lg:hidden p-2 rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg x-show="mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div x-show="mobileOpen" x-cloak x-transition class="lg:hidden pb-4 border-t" :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border'">
+        <div class="flex flex-col gap-2 pt-4">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Home</a>
+          <a href="treatments.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Treatments</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">About</a>
+          <a href="videos.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-text bg-exec-surface' : 'text-clinical-text bg-clinical-surface'">Videos</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Contact</a>
+          <button @click="toggleTheme()" class="px-3 pt-2 text-xs font-medium text-left" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="theme === 'exec' ? 'Switch to Clinical' : 'Switch to Executive'"></button>
+          <a href="contact.html" class="mx-3 mt-2 text-center px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Video Library -->
+  <section class="pt-32 pb-20 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-bg' : 'bg-clinical-bg'"
+    x-data="videoLibrary()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="max-w-3xl mb-12 gsap-reveal">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase border mb-6"
+          :class="theme === 'exec' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-primary/5 text-primary border-primary/20'">Video Library</span>
+        <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">Learn From Dr. Chen</h1>
+        <p class="text-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+          Educational videos covering treatments, patient experiences, and the science behind regenerative medicine.
+        </p>
+      </div>
+
+      <!-- Featured Video -->
+      <div class="gsap-reveal mb-16">
+        <div class="rounded-2xl overflow-hidden border cursor-pointer group relative"
+          :class="theme === 'exec' ? 'bg-exec-surface border-exec-border' : 'bg-clinical-surface border-clinical-border shadow-lg'"
+          @click="openModal(featured)">
+          <div class="aspect-video relative"
+            :class="theme === 'exec' ? 'bg-gradient-to-br from-exec-card via-exec-surface to-exec-card' : 'bg-gradient-to-br from-gray-100 via-gray-200 to-gray-100'">
+            <!-- Play Button -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-full bg-primary/90 flex items-center justify-center group-hover:bg-primary transition-colors group-hover:scale-110 transform duration-300">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <!-- Duration badge -->
+            <div class="absolute bottom-4 right-4 px-2 py-1 rounded text-xs font-medium bg-black/70 text-white">5:42</div>
+            <!-- Featured badge -->
+            <div class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white">Featured</div>
+          </div>
+          <div class="p-6">
+            <h2 class="font-display text-2xl font-bold mb-2">What to Expect at Your First Visit</h2>
+            <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+              Dr. Chen walks you through the entire first-visit experience — from intake paperwork and comprehensive bloodwork to your personalized treatment consultation. No surprises, no pressure.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="flex flex-wrap gap-2 mb-10 gsap-reveal">
+        <template x-for="cat in categories" :key="cat">
+          <button @click="activeFilter = cat"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all"
+            :class="activeFilter === cat
+              ? 'bg-primary text-white shadow-lg shadow-primary/25'
+              : (theme === 'exec' ? 'bg-exec-surface text-exec-muted hover:text-exec-text border border-exec-border' : 'bg-clinical-surface text-clinical-muted hover:text-clinical-text border border-clinical-border')"
+            x-text="cat"></button>
+        </template>
+      </div>
+
+      <!-- Video Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <template x-for="video in filteredVideos" :key="video.id">
+          <div class="gsap-reveal rounded-xl overflow-hidden border cursor-pointer group transition-all duration-300 hover:-translate-y-1"
+            :class="theme === 'exec' ? 'bg-exec-surface border-exec-border hover:border-primary/50' : 'bg-clinical-surface border-clinical-border hover:border-primary/50 shadow-sm hover:shadow-lg'"
+            @click="openModal(video)">
+            <!-- Thumbnail -->
+            <div class="aspect-video relative"
+              :class="theme === 'exec' ? 'bg-gradient-to-br from-exec-card to-exec-surface' : 'bg-gradient-to-br from-gray-100 to-gray-200'">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-primary/80 flex items-center justify-center group-hover:bg-primary transition-colors group-hover:scale-110 transform duration-300">
+                  <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded text-xs font-medium bg-black/70 text-white" x-text="video.duration"></div>
+              <div class="absolute top-2 left-2 px-2 py-0.5 rounded text-xs font-medium"
+                :class="theme === 'exec' ? 'bg-exec-card/90 text-exec-muted' : 'bg-white/90 text-clinical-muted'"
+                x-text="video.category"></div>
+            </div>
+            <!-- Info -->
+            <div class="p-4">
+              <h3 class="font-display text-sm font-bold leading-tight mb-1" x-text="video.title"></h3>
+              <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="video.description"></p>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- Video Modal -->
+      <div x-show="modalOpen" x-cloak
+        class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+        @keydown.escape.window="closeModal()">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/80" @click="closeModal()" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"></div>
+        <!-- Modal Content -->
+        <div class="relative w-full max-w-4xl rounded-2xl overflow-hidden"
+          :class="theme === 'exec' ? 'bg-exec-surface' : 'bg-white'"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 scale-95"
+          x-transition:enter-end="opacity-100 scale-100">
+          <!-- Close button -->
+          <button @click="closeModal()" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/50 flex items-center justify-center text-white hover:bg-black/70 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+          <!-- Player UI -->
+          <div class="aspect-video relative"
+            :class="theme === 'exec' ? 'bg-exec-card' : 'bg-gray-900'">
+            <!-- Simulated video area -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <button @click="playing = !playing" class="w-20 h-20 rounded-full flex items-center justify-center transition-all"
+                :class="playing ? 'bg-white/10 hover:bg-white/20' : 'bg-primary/90 hover:bg-primary'">
+                <svg x-show="!playing" class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg x-show="playing" class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>
+              </button>
+            </div>
+            <!-- Controls Bar -->
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+              <!-- Progress bar -->
+              <div class="w-full h-1 rounded-full mb-3 cursor-pointer" :class="theme === 'exec' ? 'bg-exec-border' : 'bg-gray-600'">
+                <div class="h-full rounded-full bg-primary transition-all duration-300" :style="'width:' + (playing ? '35' : '0') + '%'"></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <button @click="playing = !playing" class="text-white hover:text-primary transition-colors">
+                    <svg x-show="!playing" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <svg x-show="playing" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>
+                  </button>
+                  <!-- Volume -->
+                  <div class="flex items-center gap-1">
+                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    <div class="w-16 h-1 rounded-full bg-gray-600">
+                      <div class="w-3/4 h-full rounded-full bg-white"></div>
+                    </div>
+                  </div>
+                  <span class="text-white text-xs" x-text="playing ? '1:58 / ' + (currentVideo ? currentVideo.duration : '') : '0:00 / ' + (currentVideo ? currentVideo.duration : '')"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button class="text-white hover:text-primary transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Video Info -->
+          <div class="p-6">
+            <h3 class="font-display text-xl font-bold mb-2" x-text="currentVideo ? currentVideo.title : ''"></h3>
+            <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="currentVideo ? currentVideo.description : ''"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 relative overflow-hidden transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-surface' : 'bg-clinical-surface'">
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center gsap-reveal">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6">Ready to Start Your Journey?</h2>
+      <p class="text-lg mb-10" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+        Schedule a consultation to discuss your goals with Dr. Chen and explore which treatments are right for you.
+      </p>
+      <a href="contact.html" class="inline-flex items-center px-10 py-4 bg-primary hover:bg-primary-light text-white text-lg font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-primary/25">Schedule Consultation</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t py-16 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-surface border-exec-border' : 'bg-clinical-surface border-clinical-border'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-2 md:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 mb-4"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-display text-lg font-bold">RegenPulse</span></a>
+          <p class="text-sm mb-4" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Doctor-led regenerative medicine for men who demand results.</p>
+          <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Irvine, California</p>
+        </div>
+        <div><h4 class="font-semibold text-sm mb-4">Treatments</h4><ul class="space-y-2"><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">IV Therapy</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Hormone Optimization</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Peptide Therapy</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Longevity Protocols</a></li></ul></div>
+        <div><h4 class="font-semibold text-sm mb-4">Company</h4><ul class="space-y-2"><li><a href="about.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">About Us</a></li><li><a href="videos.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Videos</a></li><li><a href="contact.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Contact</a></li></ul></div>
+        <div><h4 class="font-semibold text-sm mb-4">Contact</h4><ul class="space-y-2"><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">(949) 555-0147</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">info@regenpulse.com</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Mon-Fri 8am-6pm</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Sat 9am-2pm</li></ul></div>
+      </div>
+      <div class="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4" :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border'">
+        <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">&copy; 2026 RegenPulse Medical. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="alpine.min.js" defer></script>
+  <script src="gsap.min.js"></script>
+  <script src="ScrollTrigger.min.js"></script>
+  <script>
+    function themeManager() { return { theme: localStorage.getItem('rp-theme') || 'exec', toggleTheme() { this.theme = this.theme === 'exec' ? 'clinical' : 'exec'; localStorage.setItem('rp-theme', this.theme); } }; }
+
+    function videoLibrary() {
+      return {
+        activeFilter: 'All',
+        modalOpen: false,
+        currentVideo: null,
+        playing: false,
+        categories: ['All', 'IV Therapy', 'Hormones', 'Peptides', 'Patient Stories'],
+        featured: {
+          id: 0, title: 'What to Expect at Your First Visit', duration: '5:42', category: 'Patient Stories',
+          description: 'Dr. Chen walks you through the entire first-visit experience — from intake paperwork and comprehensive bloodwork to your personalized treatment consultation. No surprises, no pressure.'
+        },
+        videos: [
+          { id: 1, title: 'Understanding Testosterone Replacement', duration: '8:15', category: 'Hormones', description: 'A deep dive into how TRT works, who qualifies, what to expect from treatment, and how we monitor your progress with regular lab work.' },
+          { id: 2, title: 'NAD+ Infusion: What Happens', duration: '4:30', category: 'IV Therapy', description: 'Watch the full NAD+ infusion process from preparation to completion. Learn why this treatment takes 2-4 hours and what cellular benefits you can expect.' },
+          { id: 3, title: 'Peptide Therapy Explained', duration: '6:22', category: 'Peptides', description: 'Dr. Chen breaks down the science behind peptide therapy — how BPC-157, CJC/Ipamorelin, and other peptides work at the molecular level to accelerate healing and optimize hormones.' },
+          { id: 4, title: "Patient Story: Michael's TRT Journey", duration: '3:45', category: 'Patient Stories', description: 'Michael R. shares his experience with testosterone replacement therapy — from initial skepticism to measurable results in energy, focus, and quality of life after 3 months.' },
+          { id: 5, title: 'The Science of Longevity', duration: '7:10', category: 'IV Therapy', description: 'Exploring the cutting-edge science behind longevity medicine — telomere biology, NAD+ pathways, hormone optimization, and how data-driven protocols slow biological aging.' },
+          { id: 6, title: 'IV Hydration vs. Oral Supplements', duration: '5:18', category: 'IV Therapy', description: 'Why IV delivery is fundamentally different from oral supplements. Dr. Chen explains bioavailability, absorption rates, and when IV therapy makes clinical sense over pills.' },
+          { id: 7, title: 'BPC-157 for Sports Recovery', duration: '4:55', category: 'Peptides', description: 'How Body Protection Compound-157 accelerates healing of tendons, ligaments, and muscle tissue. Real recovery timelines and what the research shows.' },
+          { id: 8, title: 'Q&A: Common Questions About HRT', duration: '9:30', category: 'Hormones', description: 'Dr. Chen answers the most common questions patients ask about hormone replacement — safety, side effects, monitoring, and realistic timelines for results.' }
+        ],
+        get filteredVideos() {
+          if (this.activeFilter === 'All') return this.videos;
+          return this.videos.filter(v => v.category === this.activeFilter);
+        },
+        openModal(video) {
+          this.currentVideo = video;
+          this.playing = false;
+          this.modalOpen = true;
+          document.body.style.overflow = 'hidden';
+        },
+        closeModal() {
+          this.modalOpen = false;
+          this.playing = false;
+          document.body.style.overflow = '';
+        }
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.gsap-reveal').forEach(function(el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) { gsap.set(el, { autoAlpha: 1, y: 0 }); }
+        else { gsap.set(el, { autoAlpha: 0, y: 30 }); ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: function() { gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }); } }); }
+      });
+    });
+  </script>
+</body>
+</html>

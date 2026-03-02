@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" x-data="themeManager()" :class="theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Consultation | RegenPulse Medical</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .gsap-reveal { visibility: hidden; }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen transition-colors duration-300"
+  :class="theme === 'exec' ? 'bg-exec-bg text-exec-text' : 'bg-clinical-bg text-clinical-text'">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-colors duration-300"
+    :class="theme === 'exec' ? 'bg-exec-bg/90 border-exec-border' : 'bg-clinical-bg/90 border-clinical-border'"
+    x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <span class="font-display text-xl font-bold tracking-tight">RegenPulse</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Home</a>
+          <a href="treatments.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Treatments</a>
+          <a href="about.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">About</a>
+          <a href="videos.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Videos</a>
+          <a href="contact.html" class="text-sm font-medium" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button @click="toggleTheme()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-300"
+            :class="theme === 'exec' ? 'border-exec-border text-exec-muted hover:text-exec-text hover:border-primary' : 'border-clinical-border text-clinical-muted hover:text-clinical-text hover:border-primary'">
+            <svg x-show="theme === 'exec'" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+            <svg x-show="theme === 'clinical'" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <span x-text="theme === 'exec' ? 'Executive' : 'Clinical'"></span>
+          </button>
+          <button @click="mobileOpen = !mobileOpen" class="lg:hidden p-2 rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg x-show="mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div x-show="mobileOpen" x-cloak x-transition class="lg:hidden pb-4 border-t" :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border'">
+        <div class="flex flex-col gap-2 pt-4">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Home</a>
+          <a href="treatments.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Treatments</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">About</a>
+          <a href="videos.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Videos</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-text bg-exec-surface' : 'text-clinical-text bg-clinical-surface'">Contact</a>
+          <button @click="toggleTheme()" class="px-3 pt-2 text-xs font-medium text-left" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="theme === 'exec' ? 'Switch to Clinical' : 'Switch to Executive'"></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Booking Section -->
+  <section class="pt-32 pb-20 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-bg' : 'bg-clinical-bg'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-3 gap-12">
+
+        <!-- Booking Form (2 cols) -->
+        <div class="lg:col-span-2" x-data="bookingForm()">
+          <div class="gsap-reveal">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase border mb-6"
+              :class="theme === 'exec' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-primary/5 text-primary border-primary/20'">Schedule Your Visit</span>
+            <h1 class="font-display text-4xl sm:text-5xl font-bold mb-4">Book a Consultation</h1>
+            <p class="text-lg mb-8" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+              Complete the form below to schedule your consultation with Dr. Chen.
+            </p>
+          </div>
+
+          <!-- Progress Steps -->
+          <div class="gsap-reveal mb-8">
+            <div class="flex items-center justify-between max-w-lg">
+              <template x-for="(label, idx) in stepLabels" :key="idx">
+                <div class="flex items-center" :class="idx < stepLabels.length - 1 ? 'flex-1' : ''">
+                  <div class="flex items-center justify-center w-8 h-8 rounded-full text-xs font-bold transition-all"
+                    :class="step > idx + 1 ? 'bg-success text-white' : (step === idx + 1 ? 'bg-primary text-white' : (theme === 'exec' ? 'bg-exec-surface text-exec-muted border border-exec-border' : 'bg-clinical-surface text-clinical-muted border border-clinical-border'))">
+                    <svg x-show="step > idx + 1" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span x-show="step <= idx + 1" x-text="idx + 1"></span>
+                  </div>
+                  <div x-show="idx < stepLabels.length - 1" class="flex-1 h-0.5 mx-2 transition-colors"
+                    :class="step > idx + 1 ? 'bg-success' : (theme === 'exec' ? 'bg-exec-border' : 'bg-clinical-border')"></div>
+                </div>
+              </template>
+            </div>
+            <div class="flex justify-between max-w-lg mt-2">
+              <template x-for="(label, idx) in stepLabels" :key="'l'+idx">
+                <span class="text-xs w-16 text-center" :class="step === idx + 1 ? 'text-primary font-semibold' : (theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted')" x-text="label"></span>
+              </template>
+            </div>
+          </div>
+
+          <!-- Form Card -->
+          <div class="gsap-reveal rounded-xl border p-6 sm:p-8 transition-colors"
+            :class="theme === 'exec' ? 'bg-exec-surface border-exec-border' : 'bg-white border-clinical-border shadow-lg'">
+
+            <!-- Step 1: Category -->
+            <div x-show="step === 1">
+              <h2 class="font-display text-xl font-bold mb-2">Select Treatment Category</h2>
+              <p class="text-sm mb-6" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Choose the area you're most interested in discussing.</p>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <template x-for="cat in categories" :key="cat.id">
+                  <button @click="selectedCategory = cat.id; errors.category = ''"
+                    class="p-5 rounded-xl border text-left transition-all duration-200"
+                    :class="selectedCategory === cat.id
+                      ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                      : (theme === 'exec' ? 'border-exec-border hover:border-primary/50 bg-exec-card' : 'border-clinical-border hover:border-primary/50 bg-clinical-surface')">
+                    <div class="flex items-center gap-3 mb-2">
+                      <div class="w-10 h-10 rounded-lg flex items-center justify-center" :class="selectedCategory === cat.id ? 'bg-primary/10' : (theme === 'exec' ? 'bg-exec-surface' : 'bg-gray-100')">
+                        <span class="text-lg" x-text="cat.icon"></span>
+                      </div>
+                      <h3 class="font-semibold" x-text="cat.name"></h3>
+                    </div>
+                    <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="cat.desc"></p>
+                  </button>
+                </template>
+              </div>
+              <p x-show="errors.category" class="text-red-500 text-sm mt-3" x-text="errors.category"></p>
+            </div>
+
+            <!-- Step 2: Treatment -->
+            <div x-show="step === 2">
+              <h2 class="font-display text-xl font-bold mb-2">Choose Treatment</h2>
+              <p class="text-sm mb-6" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Select the specific treatment you'd like to discuss.</p>
+              <div class="space-y-3">
+                <template x-for="t in filteredTreatments" :key="t.id">
+                  <button @click="selectedTreatment = t.id; errors.treatment = ''"
+                    class="w-full p-4 rounded-xl border text-left transition-all duration-200 flex items-center justify-between"
+                    :class="selectedTreatment === t.id
+                      ? 'border-primary bg-primary/5 ring-1 ring-primary'
+                      : (theme === 'exec' ? 'border-exec-border hover:border-primary/50 bg-exec-card' : 'border-clinical-border hover:border-primary/50 bg-clinical-surface')">
+                    <div>
+                      <h3 class="font-semibold text-sm" x-text="t.name"></h3>
+                      <p class="text-xs mt-0.5" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="t.brief"></p>
+                    </div>
+                    <span class="text-primary font-bold text-sm whitespace-nowrap ml-4" x-text="t.price"></span>
+                  </button>
+                </template>
+              </div>
+              <p x-show="errors.treatment" class="text-red-500 text-sm mt-3" x-text="errors.treatment"></p>
+            </div>
+
+            <!-- Step 3: Date/Time -->
+            <div x-show="step === 3">
+              <h2 class="font-display text-xl font-bold mb-2">Preferred Date & Time</h2>
+              <p class="text-sm mb-6" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Select your preferred appointment date and time. We'll confirm availability.</p>
+
+              <!-- Date Grid -->
+              <div class="mb-6">
+                <h3 class="text-sm font-semibold mb-3">Select Date</h3>
+                <div class="grid grid-cols-7 gap-2">
+                  <template x-for="day in calendarDays" :key="day.date">
+                    <button @click="if (!day.past && !day.sunday) { selectedDate = day.date; errors.date = ''; }"
+                      class="p-2 rounded-lg text-center transition-all text-sm"
+                      :class="day.sunday || day.past
+                        ? (theme === 'exec' ? 'text-exec-border cursor-not-allowed' : 'text-gray-300 cursor-not-allowed')
+                        : selectedDate === day.date
+                          ? 'bg-primary text-white font-semibold'
+                          : (theme === 'exec' ? 'bg-exec-card border border-exec-border hover:border-primary/50 text-exec-text' : 'bg-clinical-surface border border-clinical-border hover:border-primary/50 text-clinical-text')">
+                      <div class="text-xs opacity-60" x-text="day.dayName"></div>
+                      <div class="font-medium" x-text="day.dayNum"></div>
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <!-- Time Slots -->
+              <div>
+                <h3 class="text-sm font-semibold mb-3">Select Time</h3>
+                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                  <template x-for="time in timeSlots" :key="time">
+                    <button @click="selectedTime = time; errors.time = ''"
+                      class="px-3 py-2 rounded-lg text-sm font-medium transition-all"
+                      :class="selectedTime === time
+                        ? 'bg-primary text-white'
+                        : (theme === 'exec' ? 'bg-exec-card border border-exec-border hover:border-primary/50 text-exec-text' : 'bg-clinical-surface border border-clinical-border hover:border-primary/50 text-clinical-text')"
+                      x-text="time"></button>
+                  </template>
+                </div>
+              </div>
+              <p x-show="errors.date" class="text-red-500 text-sm mt-3" x-text="errors.date"></p>
+              <p x-show="errors.time" class="text-red-500 text-sm mt-3" x-text="errors.time"></p>
+            </div>
+
+            <!-- Step 4: Intake -->
+            <div x-show="step === 4">
+              <h2 class="font-display text-xl font-bold mb-2">Your Information</h2>
+              <p class="text-sm mb-6" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Basic intake information so Dr. Chen can prepare for your consultation.</p>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium mb-1.5">Full Name *</label>
+                  <input type="text" x-model="intake.name" @input="errors.name = ''"
+                    class="w-full px-4 py-3 rounded-lg border text-sm transition-colors"
+                    :class="theme === 'exec' ? 'bg-exec-card border-exec-border text-exec-text focus:border-primary' : 'bg-clinical-surface border-clinical-border text-clinical-text focus:border-primary'"
+                    placeholder="John Smith">
+                  <p x-show="errors.name" class="text-red-500 text-xs mt-1" x-text="errors.name"></p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium mb-1.5">Phone *</label>
+                    <input type="tel" x-model="intake.phone" @input="errors.phone = ''"
+                      class="w-full px-4 py-3 rounded-lg border text-sm transition-colors"
+                      :class="theme === 'exec' ? 'bg-exec-card border-exec-border text-exec-text focus:border-primary' : 'bg-clinical-surface border-clinical-border text-clinical-text focus:border-primary'"
+                      placeholder="(949) 555-0000">
+                    <p x-show="errors.phone" class="text-red-500 text-xs mt-1" x-text="errors.phone"></p>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium mb-1.5">Email *</label>
+                    <input type="email" x-model="intake.email" @input="errors.email = ''"
+                      class="w-full px-4 py-3 rounded-lg border text-sm transition-colors"
+                      :class="theme === 'exec' ? 'bg-exec-card border-exec-border text-exec-text focus:border-primary' : 'bg-clinical-surface border-clinical-border text-clinical-text focus:border-primary'"
+                      placeholder="john@example.com">
+                    <p x-show="errors.email" class="text-red-500 text-xs mt-1" x-text="errors.email"></p>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-1.5">Date of Birth</label>
+                  <input type="date" x-model="intake.dob"
+                    class="w-full px-4 py-3 rounded-lg border text-sm transition-colors"
+                    :class="theme === 'exec' ? 'bg-exec-card border-exec-border text-exec-text focus:border-primary' : 'bg-clinical-surface border-clinical-border text-clinical-text focus:border-primary'">
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-1.5">Health Goals / Concerns</label>
+                  <textarea x-model="intake.goals" rows="4"
+                    class="w-full px-4 py-3 rounded-lg border text-sm transition-colors resize-none"
+                    :class="theme === 'exec' ? 'bg-exec-card border-exec-border text-exec-text focus:border-primary' : 'bg-clinical-surface border-clinical-border text-clinical-text focus:border-primary'"
+                    placeholder="Briefly describe your health goals or what brought you to RegenPulse..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5: Review -->
+            <div x-show="step === 5">
+              <h2 class="font-display text-xl font-bold mb-2">Review & Confirm</h2>
+              <p class="text-sm mb-6" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Please review your booking details before confirming.</p>
+              <div class="space-y-4">
+                <div class="rounded-lg border p-4" :class="theme === 'exec' ? 'bg-exec-card border-exec-border' : 'bg-clinical-surface border-clinical-border'">
+                  <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span class="font-medium block mb-1">Category</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="getCategoryName()"></span>
+                    </div>
+                    <div>
+                      <span class="font-medium block mb-1">Treatment</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="getTreatmentName()"></span>
+                    </div>
+                    <div>
+                      <span class="font-medium block mb-1">Date</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="selectedDate"></span>
+                    </div>
+                    <div>
+                      <span class="font-medium block mb-1">Time</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="selectedTime"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-lg border p-4" :class="theme === 'exec' ? 'bg-exec-card border-exec-border' : 'bg-clinical-surface border-clinical-border'">
+                  <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <span class="font-medium block mb-1">Name</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="intake.name"></span>
+                    </div>
+                    <div>
+                      <span class="font-medium block mb-1">Phone</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="intake.phone"></span>
+                    </div>
+                    <div>
+                      <span class="font-medium block mb-1">Email</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="intake.email"></span>
+                    </div>
+                    <div x-show="intake.dob">
+                      <span class="font-medium block mb-1">Date of Birth</span>
+                      <span :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="intake.dob"></span>
+                    </div>
+                  </div>
+                  <div x-show="intake.goals" class="mt-4 text-sm">
+                    <span class="font-medium block mb-1">Health Goals</span>
+                    <p :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="intake.goals"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 6: Success -->
+            <div x-show="step === 6" class="text-center py-8">
+              <div class="w-20 h-20 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <h2 class="font-display text-2xl font-bold mb-3">Booking Confirmed!</h2>
+              <p class="text-lg mb-2" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+                Thank you, <span x-text="intake.name" class="font-semibold" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'"></span>.
+              </p>
+              <p class="mb-8" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+                We'll contact you within 2 hours to confirm your appointment. A confirmation email has been sent to <span x-text="intake.email" class="font-semibold" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'"></span>.
+              </p>
+              <div class="rounded-lg border p-6 text-left max-w-sm mx-auto" :class="theme === 'exec' ? 'bg-exec-card border-exec-border' : 'bg-clinical-surface border-clinical-border'">
+                <h3 class="font-semibold text-sm mb-3">Your Appointment</h3>
+                <div class="space-y-2 text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+                  <div class="flex justify-between"><span>Treatment:</span><span class="font-medium" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'" x-text="getTreatmentName()"></span></div>
+                  <div class="flex justify-between"><span>Date:</span><span class="font-medium" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'" x-text="selectedDate"></span></div>
+                  <div class="flex justify-between"><span>Time:</span><span class="font-medium" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'" x-text="selectedTime"></span></div>
+                </div>
+              </div>
+              <a href="index.html" class="inline-flex items-center mt-8 px-6 py-3 bg-primary hover:bg-primary-light text-white font-semibold rounded-lg transition-colors">
+                Return Home
+              </a>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div x-show="step < 6" class="flex items-center justify-between mt-8 pt-6 border-t" :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border'">
+              <button x-show="step > 1" @click="step--"
+                class="px-5 py-2.5 rounded-lg text-sm font-semibold border transition-colors"
+                :class="theme === 'exec' ? 'border-exec-border text-exec-muted hover:text-exec-text hover:border-primary' : 'border-clinical-border text-clinical-muted hover:text-clinical-text hover:border-primary'">
+                Back
+              </button>
+              <div x-show="step === 1"></div>
+              <button x-show="step < 5" @click="validateAndNext()"
+                class="px-6 py-2.5 bg-primary hover:bg-primary-light text-white text-sm font-semibold rounded-lg transition-colors">
+                Continue
+              </button>
+              <button x-show="step === 5" @click="step = 6"
+                class="px-6 py-2.5 bg-success hover:bg-success/90 text-white text-sm font-semibold rounded-lg transition-colors">
+                Confirm Booking
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+          <div class="gsap-reveal sticky top-28 space-y-6">
+            <!-- Office Info -->
+            <div class="rounded-xl border p-6 transition-colors"
+              :class="theme === 'exec' ? 'bg-exec-surface border-exec-border' : 'bg-white border-clinical-border shadow-sm'">
+              <h3 class="font-display text-lg font-bold mb-4">Office Information</h3>
+              <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <div>
+                    <p class="text-sm font-medium">18302 Irvine Blvd, Suite 210</p>
+                    <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Irvine, CA 92612</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <div>
+                    <p class="text-sm font-medium">(949) 555-0147</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <div>
+                    <p class="text-sm font-medium">info@regenpulse.com</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <div>
+                    <p class="text-sm font-medium">Mon-Fri: 8am - 6pm</p>
+                    <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Sat: 9am - 2pm</p>
+                    <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Sun: Closed</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="rounded-xl border overflow-hidden transition-colors"
+              :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border shadow-sm'">
+              <div class="aspect-square relative"
+                :class="theme === 'exec' ? 'bg-gradient-to-br from-exec-card via-exec-surface to-exec-card' : 'bg-gradient-to-br from-gray-100 via-gray-200 to-gray-100'">
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="text-center">
+                    <svg class="w-10 h-10 mx-auto mb-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <p class="text-xs font-medium" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Irvine, CA 92612</p>
+                  </div>
+                </div>
+                <!-- Grid overlay -->
+                <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(37,99,235,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.4) 1px, transparent 1px); background-size: 30px 30px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t py-16 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-surface border-exec-border' : 'bg-clinical-surface border-clinical-border'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-2 md:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 mb-4"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-display text-lg font-bold">RegenPulse</span></a>
+          <p class="text-sm mb-4" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Doctor-led regenerative medicine for men who demand results.</p>
+          <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Irvine, California</p>
+        </div>
+        <div><h4 class="font-semibold text-sm mb-4">Treatments</h4><ul class="space-y-2"><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">IV Therapy</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Hormone Optimization</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Peptide Therapy</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Longevity Protocols</a></li></ul></div>
+        <div><h4 class="font-semibold text-sm mb-4">Company</h4><ul class="space-y-2"><li><a href="about.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">About Us</a></li><li><a href="videos.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Videos</a></li><li><a href="contact.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Contact</a></li></ul></div>
+        <div><h4 class="font-semibold text-sm mb-4">Contact</h4><ul class="space-y-2"><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">(949) 555-0147</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">info@regenpulse.com</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Mon-Fri 8am-6pm</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Sat 9am-2pm</li></ul></div>
+      </div>
+      <div class="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4" :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border'">
+        <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">&copy; 2026 RegenPulse Medical. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="alpine.min.js" defer></script>
+  <script src="gsap.min.js"></script>
+  <script src="ScrollTrigger.min.js"></script>
+  <script>
+    function themeManager() { return { theme: localStorage.getItem('rp-theme') || 'exec', toggleTheme() { this.theme = this.theme === 'exec' ? 'clinical' : 'exec'; localStorage.setItem('rp-theme', this.theme); } }; }
+
+    function bookingForm() {
+      // Generate next 14 days
+      var days = [];
+      var dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      var monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var today = new Date();
+      for (var i = 0; i < 14; i++) {
+        var d = new Date(today);
+        d.setDate(today.getDate() + i);
+        days.push({
+          date: monthNames[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(),
+          dayName: dayNames[d.getDay()],
+          dayNum: d.getDate(),
+          sunday: d.getDay() === 0,
+          past: false
+        });
+      }
+
+      return {
+        step: 1,
+        stepLabels: ['Category', 'Treatment', 'Date/Time', 'Info', 'Review'],
+        selectedCategory: null,
+        selectedTreatment: null,
+        selectedDate: null,
+        selectedTime: null,
+        intake: { name: '', phone: '', email: '', dob: '', goals: '' },
+        errors: { category: '', treatment: '', date: '', time: '', name: '', phone: '', email: '' },
+        calendarDays: days,
+        timeSlots: ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'],
+        categories: [
+          { id: 'iv', name: 'IV Therapy', icon: '\u2B50', desc: 'Performance drips, recovery protocols, NAD+ infusions' },
+          { id: 'hormones', name: 'Hormone Optimization', icon: '\u26A1', desc: 'TRT, growth hormone peptides, thyroid optimization' },
+          { id: 'peptides', name: 'Peptide Therapy', icon: '\uD83E\uDDEC', desc: 'BPC-157, CJC/Ipamorelin, semaglutide' },
+          { id: 'longevity', name: 'Longevity Protocols', icon: '\uD83D\uDD2C', desc: 'Advanced bloodwork, telomere assessment, custom protocols' }
+        ],
+        treatments: [
+          { id: 't1', cat: 'iv', name: 'Performance Drip', price: '$199', brief: 'High-dose vitamins and amino acids' },
+          { id: 't2', cat: 'iv', name: 'Recovery Protocol', price: '$249', brief: 'Accelerated recovery formulation' },
+          { id: 't3', cat: 'iv', name: 'Executive Recharge', price: '$349', brief: 'Cognitive performance blend' },
+          { id: 't4', cat: 'iv', name: 'NAD+ Infusion', price: '$499', brief: 'Cellular energy restoration' },
+          { id: 't5', cat: 'hormones', name: 'Testosterone Replacement', price: '$250/mo', brief: 'Physician-monitored TRT' },
+          { id: 't6', cat: 'hormones', name: 'Growth Hormone Peptides', price: '$350/mo', brief: 'Natural GH stimulation' },
+          { id: 't7', cat: 'hormones', name: 'Thyroid Optimization', price: '$200/mo', brief: 'Full panel optimization' },
+          { id: 't8', cat: 'peptides', name: 'BPC-157', price: '$300/mo', brief: 'Injury healing and gut repair' },
+          { id: 't9', cat: 'peptides', name: 'CJC/Ipamorelin', price: '$400/mo', brief: 'Growth hormone optimization' },
+          { id: 't10', cat: 'peptides', name: 'Semaglutide', price: '$500/mo', brief: 'Medical weight management' },
+          { id: 't11', cat: 'longevity', name: 'Comprehensive Bloodwork + AI', price: '$450', brief: '80+ biomarker analysis' },
+          { id: 't12', cat: 'longevity', name: 'Telomere Assessment', price: '$800', brief: 'Biological age measurement' },
+          { id: 't13', cat: 'longevity', name: 'Custom Protocol Design', price: '$1,500', brief: 'Bespoke treatment roadmap' }
+        ],
+        get filteredTreatments() {
+          return this.treatments.filter(function(t) { return t.cat === this.selectedCategory; }.bind(this));
+        },
+        getCategoryName() {
+          var cat = this.categories.find(function(c) { return c.id === this.selectedCategory; }.bind(this));
+          return cat ? cat.name : '';
+        },
+        getTreatmentName() {
+          var t = this.treatments.find(function(tr) { return tr.id === this.selectedTreatment; }.bind(this));
+          return t ? t.name : '';
+        },
+        validateAndNext() {
+          if (this.step === 1) {
+            if (!this.selectedCategory) { this.errors.category = 'Please select a treatment category.'; return; }
+          }
+          if (this.step === 2) {
+            if (!this.selectedTreatment) { this.errors.treatment = 'Please select a treatment.'; return; }
+          }
+          if (this.step === 3) {
+            if (!this.selectedDate) { this.errors.date = 'Please select a date.'; return; }
+            if (!this.selectedTime) { this.errors.time = 'Please select a time.'; return; }
+          }
+          if (this.step === 4) {
+            var valid = true;
+            if (!this.intake.name.trim()) { this.errors.name = 'Name is required.'; valid = false; }
+            if (!this.intake.phone.trim()) { this.errors.phone = 'Phone is required.'; valid = false; }
+            if (!this.intake.email.trim()) { this.errors.email = 'Email is required.'; valid = false; }
+            else if (!/\S+@\S+\.\S+/.test(this.intake.email)) { this.errors.email = 'Please enter a valid email.'; valid = false; }
+            if (!valid) return;
+          }
+          this.step++;
+        }
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.gsap-reveal').forEach(function(el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) { gsap.set(el, { autoAlpha: 1, y: 0 }); }
+        else { gsap.set(el, { autoAlpha: 0, y: 30 }); ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: function() { gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }); } }); }
+      });
+    });
+  </script>
+</body>
+</html>

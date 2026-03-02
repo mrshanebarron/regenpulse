@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" x-data="themeManager()" :class="theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | RegenPulse Medical</title>
+  <link rel="stylesheet" href="app.css">
+  <style>
+    .gsap-reveal { visibility: hidden; }
+    [x-cloak] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen transition-colors duration-300"
+  :class="theme === 'exec' ? 'bg-exec-bg text-exec-text' : 'bg-clinical-bg text-clinical-text'">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-md transition-colors duration-300"
+    :class="theme === 'exec' ? 'bg-exec-bg/90 border-exec-border' : 'bg-clinical-bg/90 border-clinical-border'"
+    x-data="{ mobileOpen: false }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
+          <span class="font-display text-xl font-bold tracking-tight">RegenPulse</span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="index.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Home</a>
+          <a href="treatments.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Treatments</a>
+          <a href="about.html" class="text-sm font-medium" :class="theme === 'exec' ? 'text-exec-text' : 'text-clinical-text'">About</a>
+          <a href="videos.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Videos</a>
+          <a href="contact.html" class="text-sm font-medium transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <button @click="toggleTheme()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-300"
+            :class="theme === 'exec' ? 'border-exec-border text-exec-muted hover:text-exec-text hover:border-primary' : 'border-clinical-border text-clinical-muted hover:text-clinical-text hover:border-primary'">
+            <svg x-show="theme === 'exec'" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+            <svg x-show="theme === 'clinical'" class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+            <span x-text="theme === 'exec' ? 'Executive' : 'Clinical'"></span>
+          </button>
+          <a href="contact.html" class="hidden sm:inline-flex items-center px-5 py-2.5 bg-primary hover:bg-primary-light text-white text-sm font-semibold rounded-lg transition-colors">Book Now</a>
+          <button @click="mobileOpen = !mobileOpen" class="lg:hidden p-2 rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg x-show="mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div x-show="mobileOpen" x-cloak x-transition class="lg:hidden pb-4 border-t" :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border'">
+        <div class="flex flex-col gap-2 pt-4">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Home</a>
+          <a href="treatments.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Treatments</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-text bg-exec-surface' : 'text-clinical-text bg-clinical-surface'">About</a>
+          <a href="videos.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Videos</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium rounded-lg" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Contact</a>
+          <button @click="toggleTheme()" class="px-3 pt-2 text-xs font-medium text-left" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'" x-text="theme === 'exec' ? 'Switch to Clinical' : 'Switch to Executive'"></button>
+          <a href="contact.html" class="mx-3 mt-2 text-center px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Doctor Profile -->
+  <section class="pt-32 pb-20 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-bg' : 'bg-clinical-bg'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Photo Placeholder -->
+        <div class="gsap-reveal">
+          <div class="aspect-[3/4] max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden relative"
+            :class="theme === 'exec' ? 'bg-gradient-to-br from-exec-surface via-exec-card to-exec-surface' : 'bg-gradient-to-br from-gray-100 via-gray-200 to-gray-100'">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center"
+                  :class="theme === 'exec' ? 'bg-exec-border' : 'bg-gray-300'">
+                  <svg class="w-12 h-12" :class="theme === 'exec' ? 'text-exec-muted' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                </div>
+                <p class="text-sm font-medium" :class="theme === 'exec' ? 'text-exec-muted' : 'text-gray-400'">Professional Headshot</p>
+              </div>
+            </div>
+            <!-- Decorative border -->
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-success"></div>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="gsap-reveal">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase border mb-6"
+            :class="theme === 'exec' ? 'bg-primary/10 text-primary border-primary/20' : 'bg-primary/5 text-primary border-primary/20'">Meet Your Physician</span>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold mb-2">Dr. Marcus Chen, MD</h1>
+          <p class="text-lg font-medium text-primary mb-6">Board-Certified Internal Medicine | Fellowship in Regenerative Medicine</p>
+          <div class="space-y-4 text-base leading-relaxed" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            <p>
+              Dr. Chen founded RegenPulse after seeing too many men accept declining energy, diminished performance, and accelerating aging as inevitable. They're not. With the right data and the right protocols, men can reclaim the vitality they thought was behind them.
+            </p>
+            <p>
+              Trained at Stanford Medical School with a fellowship in regenerative medicine, Dr. Chen brings 15+ years of clinical experience to every patient interaction. His approach is simple: measure everything, optimize based on your unique biology, and track results with the same rigor you'd expect from any data-driven discipline.
+            </p>
+            <p>
+              Before founding RegenPulse, Dr. Chen served as Chief of Internal Medicine at Hoag Memorial Hospital in Orange County, where he built a reputation for precision diagnostics and patient-centered care. His research in peptide therapeutics and hormone optimization has been published in the Journal of Clinical Endocrinology and the American Journal of Regenerative Medicine.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border"
+              :class="theme === 'exec' ? 'bg-exec-surface border-exec-border text-exec-text' : 'bg-clinical-surface border-clinical-border text-clinical-text'">
+              <svg class="w-3.5 h-3.5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Stanford Medical School
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border"
+              :class="theme === 'exec' ? 'bg-exec-surface border-exec-border text-exec-text' : 'bg-clinical-surface border-clinical-border text-clinical-text'">
+              <svg class="w-3.5 h-3.5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              15+ Years Experience
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border"
+              :class="theme === 'exec' ? 'bg-exec-surface border-exec-border text-exec-text' : 'bg-clinical-surface border-clinical-border text-clinical-text'">
+              <svg class="w-3.5 h-3.5 text-primary" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+              Published Researcher
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Approach -->
+  <section class="py-20 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-surface' : 'bg-clinical-surface'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 gsap-reveal">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Our Approach</h2>
+        <p class="text-lg max-w-2xl mx-auto" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+          Three phases. One goal: optimize your biology based on data, not guesswork.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="gsap-reveal text-center">
+          <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6">
+            <span class="font-display text-2xl font-bold text-primary">01</span>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-3">Comprehensive Assessment</h3>
+          <p class="text-sm leading-relaxed" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            Full blood panel with 80+ biomarkers, detailed health history, lifestyle evaluation, and goals assessment. We build a complete picture of your current biology before recommending anything.
+          </p>
+        </div>
+        <!-- Step 2 -->
+        <div class="gsap-reveal text-center">
+          <div class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+            <span class="font-display text-2xl font-bold text-accent">02</span>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-3">Personalized Protocol</h3>
+          <p class="text-sm leading-relaxed" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            Based on your assessment, Dr. Chen designs a treatment protocol tailored to your unique biology, goals, and lifestyle. No cookie-cutter approaches. Your protocol is yours alone.
+          </p>
+        </div>
+        <!-- Step 3 -->
+        <div class="gsap-reveal text-center">
+          <div class="w-16 h-16 rounded-2xl bg-success/10 flex items-center justify-center mx-auto mb-6">
+            <span class="font-display text-2xl font-bold text-success">03</span>
+          </div>
+          <h3 class="font-display text-xl font-bold mb-3">Ongoing Optimization</h3>
+          <p class="text-sm leading-relaxed" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            Regular lab work, progress tracking, and protocol adjustments ensure you're always moving toward optimal. Your body changes — your treatment evolves with it. Quarterly reassessments are standard.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Facility -->
+  <section class="py-20 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-bg' : 'bg-clinical-bg'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="gsap-reveal">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-4"
+            :class="theme === 'exec' ? 'bg-accent/10 text-accent' : 'bg-accent/5 text-accent'">Our Facility</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6">Built for Precision, Not Pampering</h2>
+          <div class="space-y-4 leading-relaxed" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            <p>
+              RegenPulse occupies a purpose-built clinical space in Irvine, California. This is not a spa with IV drips tacked on. It's a medical practice designed from the ground up for regenerative medicine.
+            </p>
+            <p>
+              Private treatment rooms equipped with medical-grade infusion chairs, real-time vital monitoring, and a physician always on-site. Our in-house lab processes standard panels same-day, with advanced diagnostics sent to specialized reference labs.
+            </p>
+            <p>
+              The environment is designed for men who value efficiency and discretion. No ambient music, no cucumber water, no upselling. You arrive, you're treated by medical professionals, and you leave with a clear plan and your data.
+            </p>
+          </div>
+          <div class="mt-8 flex items-center gap-2 text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            18302 Irvine Blvd, Suite 210, Irvine, CA 92612
+          </div>
+        </div>
+        <!-- Facility Placeholder -->
+        <div class="gsap-reveal">
+          <div class="aspect-video rounded-2xl overflow-hidden relative"
+            :class="theme === 'exec' ? 'bg-gradient-to-br from-exec-surface via-exec-card to-exec-surface' : 'bg-gradient-to-br from-gray-100 via-gray-200 to-gray-100'">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <svg class="w-16 h-16 mx-auto mb-3" :class="theme === 'exec' ? 'text-exec-muted' : 'text-gray-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+                <p class="text-sm font-medium" :class="theme === 'exec' ? 'text-exec-muted' : 'text-gray-400'">Clinical Facility</p>
+              </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-success"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="py-16 border-y transition-colors duration-300"
+    :class="theme === 'exec' ? 'bg-exec-surface border-exec-border' : 'bg-clinical-surface border-clinical-border'">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="gsap-reveal">
+          <div class="w-14 h-14 rounded-xl mx-auto mb-3 flex items-center justify-center" :class="theme === 'exec' ? 'bg-primary/10' : 'bg-primary/5'">
+            <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h4 class="font-semibold text-sm mb-1">Board Certified</h4>
+          <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Internal Medicine</p>
+        </div>
+        <div class="gsap-reveal">
+          <div class="w-14 h-14 rounded-xl mx-auto mb-3 flex items-center justify-center" :class="theme === 'exec' ? 'bg-accent/10' : 'bg-accent/5'">
+            <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h4 class="font-semibold text-sm mb-1">DEA Licensed</h4>
+          <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Controlled Substances</p>
+        </div>
+        <div class="gsap-reveal">
+          <div class="w-14 h-14 rounded-xl mx-auto mb-3 flex items-center justify-center" :class="theme === 'exec' ? 'bg-success/10' : 'bg-success/5'">
+            <svg class="w-7 h-7 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h4 class="font-semibold text-sm mb-1">HIPAA Compliant</h4>
+          <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Patient Data Security</p>
+        </div>
+        <div class="gsap-reveal">
+          <div class="w-14 h-14 rounded-xl mx-auto mb-3 flex items-center justify-center" :class="theme === 'exec' ? 'bg-warning/10' : 'bg-warning/5'">
+            <svg class="w-7 h-7 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <h4 class="font-semibold text-sm mb-1">A4M Member</h4>
+          <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Anti-Aging Medicine</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 relative overflow-hidden transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-bg' : 'bg-clinical-bg'">
+    <div class="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center gsap-reveal">
+      <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6">Ready to Meet Dr. Chen?</h2>
+      <p class="text-lg mb-10" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">
+        Schedule a confidential consultation. No obligation, no sales pitch — just an honest assessment of how regenerative medicine can help you.
+      </p>
+      <a href="contact.html" class="inline-flex items-center px-10 py-4 bg-primary hover:bg-primary-light text-white text-lg font-semibold rounded-lg transition-all hover:shadow-lg hover:shadow-primary/25">Schedule Consultation</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t py-16 transition-colors duration-300" :class="theme === 'exec' ? 'bg-exec-surface border-exec-border' : 'bg-clinical-surface border-clinical-border'">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-2 md:col-span-1">
+          <a href="index.html" class="flex items-center gap-2 mb-4"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><span class="font-display text-lg font-bold">RegenPulse</span></a>
+          <p class="text-sm mb-4" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Doctor-led regenerative medicine for men who demand results.</p>
+          <p class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Irvine, California</p>
+        </div>
+        <div><h4 class="font-semibold text-sm mb-4">Treatments</h4><ul class="space-y-2"><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">IV Therapy</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Hormone Optimization</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Peptide Therapy</a></li><li><a href="treatments.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Longevity Protocols</a></li></ul></div>
+        <div><h4 class="font-semibold text-sm mb-4">Company</h4><ul class="space-y-2"><li><a href="about.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">About Us</a></li><li><a href="videos.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Videos</a></li><li><a href="contact.html" class="text-sm transition-colors" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'">Contact</a></li></ul></div>
+        <div><h4 class="font-semibold text-sm mb-4">Contact</h4><ul class="space-y-2"><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">(949) 555-0147</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">info@regenpulse.com</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Mon-Fri 8am-6pm</li><li class="text-sm" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">Sat 9am-2pm</li></ul></div>
+      </div>
+      <div class="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4" :class="theme === 'exec' ? 'border-exec-border' : 'border-clinical-border'">
+        <p class="text-xs" :class="theme === 'exec' ? 'text-exec-muted' : 'text-clinical-muted'">&copy; 2026 RegenPulse Medical. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+          <a href="#" :class="theme === 'exec' ? 'text-exec-muted hover:text-exec-text' : 'text-clinical-muted hover:text-clinical-text'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="alpine.min.js" defer></script>
+  <script src="gsap.min.js"></script>
+  <script src="ScrollTrigger.min.js"></script>
+  <script>
+    function themeManager() { return { theme: localStorage.getItem('rp-theme') || 'exec', toggleTheme() { this.theme = this.theme === 'exec' ? 'clinical' : 'exec'; localStorage.setItem('rp-theme', this.theme); } }; }
+    document.addEventListener('DOMContentLoaded', function() {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.gsap-reveal').forEach(function(el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) { gsap.set(el, { autoAlpha: 1, y: 0 }); }
+        else { gsap.set(el, { autoAlpha: 0, y: 30 }); ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: function() { gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }); } }); }
+      });
+    });
+  </script>
+</body>
+</html>
